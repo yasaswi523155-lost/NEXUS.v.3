@@ -1,0 +1,81 @@
+.accident-system-panel { grid-area: system; overflow: hidden; }
+.accident-status-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:8px; }
+.accident-status-card { border:1px solid var(--border); border-radius:8px; padding:7px 8px; background:var(--panel-raised); min-width:0; }
+.accident-status-card span { display:block; color:var(--muted); font-size:9px; text-transform:uppercase; letter-spacing:.08em; }
+.accident-status-card strong { display:block; margin-top:3px; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.map-title-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.map-actions { display:flex; gap:5px; flex-wrap:wrap; }
+.map-action { border:1px solid var(--border); background:var(--panel-raised); color:var(--text); border-radius:7px; padding:5px 7px; cursor:pointer; font-size:10px; }
+.map-action:hover { border-color:var(--accent); }
+#accident-map { height:430px; min-height:330px; border:1px solid var(--border); border-radius:9px; overflow:hidden; background:#dfe7ed; }
+.map-flash { animation:mapDangerFlash .7s infinite alternate; }
+@keyframes mapDangerFlash { from { box-shadow:0 0 0 2px #ff3344 inset; } to { box-shadow:0 0 0 7px #ff3344 inset; } }
+.gps-status { display:inline-flex; align-items:center; gap:5px; }
+.gps-status i { width:7px; height:7px; border-radius:50%; background:var(--amber); }
+.gps-status.connected i { background:#22c55e; box-shadow:0 0 8px #22c55e; }
+.gps-status.off i { background:var(--subtle); }
+.accident-alert-banner { margin-bottom:8px; border:2px solid #ff3344; background:#7f1d1d; color:white; border-radius:8px; padding:8px; }
+.accident-alert-banner.caution { border-color:#d97706; background:#78350f; }
+.accident-alert-banner[hidden] { display:none; }
+.accident-alert-banner strong { display:block; }
+.accident-alert-actions { display:flex; gap:6px; margin-top:6px; }
+.accident-alert-actions button { border:1px solid rgba(255,255,255,.7); background:rgba(0,0,0,.18); color:white; border-radius:6px; padding:5px 8px; }
+.map-controls-row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:7px 0; }
+.map-controls-row input { width:72px; border:1px solid var(--border); border-radius:6px; padding:5px; background:var(--panel-raised); color:var(--text); }
+.map-search { display:flex; gap:5px; flex:1; min-width:180px; }
+.map-search input { flex:1; width:auto; }
+.map-legend { display:flex; gap:10px; flex-wrap:wrap; font-size:9px; color:var(--muted); margin-top:6px; }
+.map-legend i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:3px; }
+.map-data-note { margin-top:5px; color:var(--muted); font-size:9px; line-height:1.4; }
+.map-data-note summary { width:fit-content; cursor:pointer; }
+.map-data-note p { margin:4px 0 0; max-width:58ch; }
+.offline-map { height:100%; display:grid; place-items:center; background:repeating-linear-gradient(45deg,#dfe7ed,#dfe7ed 18px,#d2dde5 18px,#d2dde5 36px); color:#334155; text-align:center; padding:20px; }
+.leaflet-control-layers { border:1px solid var(--border) !important; border-radius:8px !important; box-shadow:var(--shadow) !important; }
+.leaflet-control-layers-list { color:#14213d; font-size:12px; }
+.leaflet-control-attribution { font-size:9px; }
+#accident-map.offline-tiles { background:#dfe7ed; }
+.nexus-chat-fab { position:fixed; right:22px; bottom:22px; z-index:1500; width:64px; height:64px; padding:0; overflow:hidden; border-radius:50%; border:2px solid #00d4ff; background:#07111f; color:white; box-shadow:0 0 18px rgba(0,212,255,.55); cursor:pointer; animation:nexusFloat 2.8s ease-in-out infinite; }
+.nexus-chat-fab.drowsy-alert { border-color:#ff3344; animation:nexusFloat 2.8s ease-in-out infinite,nexusDrowsyGlow .9s ease-in-out infinite; }
+.nexus-chat-fab img { width:100%; height:100%; display:block; object-fit:cover; }
+@keyframes nexusFloat { 50% { transform:translateY(-5px); } }
+@keyframes nexusDrowsyGlow { 50% { box-shadow:0 0 0 8px rgba(255,51,68,.18),0 0 24px rgba(255,51,68,.8); } }
+.drowsy-assistant-toast { position:fixed; right:24px; bottom:96px; z-index:1501; display:flex; align-items:flex-start; gap:10px; width:min(310px,calc(100vw - 28px)); padding:11px; border:2px solid #ff3344; border-radius:12px; background:var(--panel); color:var(--text); box-shadow:0 10px 34px rgba(0,0,0,.35); animation:drowsyToastIn .24s ease-out both; }
+.drowsy-assistant-toast[hidden] { display:none; }
+.drowsy-assistant-toast img { width:38px; height:38px; flex:0 0 38px; border:1px solid #ff3344; border-radius:50%; object-fit:cover; }
+.drowsy-assistant-copy { min-width:0; }
+.drowsy-assistant-copy strong { color:#ff3344; font-size:9px; letter-spacing:.09em; }
+.drowsy-assistant-copy p { margin:4px 0 7px; font-size:11px; line-height:1.4; }
+.drowsy-assistant-copy button { font-weight:700; }
+@keyframes drowsyToastIn { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+body.risk-drowsy .risk-alert-copy { color:#fff; }
+.risk-alert-copy { display:flex; flex-direction:column; gap:3px; }
+.risk-alert-copy strong { font-size:13px; }
+.risk-alert-copy small { font-size:10px; font-weight:600; letter-spacing:0; }
+.nexus-chat-window { position:fixed; right:22px; bottom:90px; z-index:1499; width:min(370px,calc(100vw - 44px)); height:min(560px,calc(100vh - 120px)); border:2px solid var(--border); border-radius:12px; background:var(--panel); box-shadow:var(--shadow); display:flex; flex-direction:column; overflow:hidden; }
+.nexus-chat-window[hidden] { display:none; }
+.nexus-chat-window .assistant-panel { min-height:0; height:100%; }
+.nexus-chat-window .assistant-messages { flex:1; max-height:none; }
+.nexus-chat-header { display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-bottom:1px solid var(--border); }
+.nexus-chat-header-actions { display:flex; gap:5px; }
+.nexus-chat-header-actions button { border:1px solid var(--border); background:var(--panel-raised); color:var(--text); border-radius:5px; }
+#nexus-tour[hidden] { display:none !important; }
+.nexus-tour-scrim { position:fixed; inset:0; z-index:3000; background:rgba(2,8,18,.72); backdrop-filter:blur(2px); }
+.nexus-tour-target { position:relative !important; z-index:3001 !important; outline:2px solid var(--accent); outline-offset:4px; box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 18%,transparent) !important; pointer-events:none !important; }
+#nexus-chat-fab.nexus-tour-target { position:fixed !important; }
+.nexus-tour-dialog { position:fixed; z-index:3002; width:min(370px,calc(100vw - 24px)); padding:15px; border:2px solid var(--accent); border-radius:14px; background:var(--panel); color:var(--text); box-shadow:0 18px 56px rgba(0,0,0,.42); }
+.nexus-tour-header { display:flex; align-items:center; gap:9px; }
+.nexus-tour-header img { width:38px; height:38px; border:1px solid var(--accent); border-radius:50%; object-fit:cover; }
+.nexus-tour-header div { display:flex; flex:1; align-items:center; justify-content:space-between; gap:8px; }
+.nexus-tour-header strong { font-size:12px; }
+.nexus-tour-header span { color:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
+.nexus-tour-dialog h2 { margin:12px 0 5px; font-size:16px; }
+.nexus-tour-dialog p { margin:0; color:var(--muted); font-size:12px; line-height:1.55; }
+.nexus-tour-actions { display:flex; justify-content:flex-end; gap:7px; margin-top:14px; }
+.nexus-tour-actions button { min-height:34px; }
+.nexus-tour-actions .primary { border-color:var(--accent); background:var(--accent); color:#fff; font-weight:700; }
+.nexus-tour-actions button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media (max-width:520px) { .nexus-tour-dialog { padding:12px; } .nexus-tour-dialog h2 { font-size:14px; } .nexus-tour-dialog p { font-size:11px; } }
+@media (prefers-reduced-motion:reduce) { .nexus-tour-target { transition:none !important; } }
+@media (prefers-reduced-motion:reduce) { .nexus-chat-fab.drowsy-alert,.drowsy-assistant-toast { animation:none !important; } }
+@media (max-width:800px) { .accident-status-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #accident-map { height:380px; } }
+@media (max-width:520px) { .nexus-chat-window { right:10px; bottom:78px; width:calc(100vw - 20px); } .nexus-chat-fab { right:12px; bottom:12px; } }
